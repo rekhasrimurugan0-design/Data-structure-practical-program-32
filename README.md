@@ -1,1 +1,17 @@
-# Data-structure-practical-program-32
+# Data-structure-practical-program-32class Solution {
+public:
+    bool check(Node* root, long minVal, long maxVal){
+        if(root == NULL)
+            return true;
+        
+        if(root->data <= minVal || root->data >= maxVal)
+            return false;
+        
+        return check(root->left, minVal, root->data) &&
+               check(root->right, root->data, maxVal);
+    }
+    
+    bool isBST(Node* root) {
+        return check(root, LONG_MIN, LONG_MAX);
+    }
+};
